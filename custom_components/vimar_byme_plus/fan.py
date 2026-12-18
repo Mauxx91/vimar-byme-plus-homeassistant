@@ -1,4 +1,4 @@
-"""Vimar analog output fan control."""
+"""Vimar analog output and climate zone fans."""
 
 from homeassistant.components.fan import (
     FanEntity,
@@ -7,6 +7,7 @@ from homeassistant.components.fan import (
 from homeassistant.exceptions import HomeAssistantError
 
 from .base_entity import BaseEntity
+from .climate_fan import setup_climate_fans
 from .output_control import get_output_control_domain
 from .vimar.model.enum.action_type import ActionType
 
@@ -21,10 +22,10 @@ async def async_setup_entry(hass, entry, async_add_entities):
     ]
 
     async_add_entities(entities, True)
+    setup_climate_fans(hass, entry, async_add_entities)
 
 
 class VimarFan(BaseEntity, FanEntity):
-
     _attr_supported_features = (
         FanEntityFeature.SET_SPEED
         | FanEntityFeature.TURN_ON
@@ -67,9 +68,7 @@ class VimarFan(BaseEntity, FanEntity):
             return
 
         if not self.is_on:
-            raise HomeAssistantError(
-                "Turn on the fan before setting its percentage"
-            )
+            raise HomeAssistantError("Turn on the fan before setting its percentage")
 
         percentage = max(
             self.minimum_percentage,
@@ -78,9 +77,7 @@ class VimarFan(BaseEntity, FanEntity):
 
         self.send(ActionType.SET_LEVEL, percentage)
 
-    async def async_turn_on(
-        self, percentage=None, preset_mode=None, **kwargs
-    ):
+    async def async_turn_on(self, percentage=None, preset_mode=None, **kwargs):
         if percentage is not None:
             await self.async_set_percentage(percentage)
         elif not self.is_on:
