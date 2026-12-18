@@ -344,6 +344,12 @@ logger:
 <!-- ROADMAP -->
 ## Optional climate card
 
+| Heating · Timed manual | Cooling · Timed manual |
+| :---: | :---: |
+| <img src="images/climate-heating.svg" alt="Heating at 26.2 °C with automatic fan at 100%" width="280"> | <img src="images/climate-cooling.svg" alt="Cooling at 17.1 °C with 59 minutes remaining" width="280"> |
+| **Auto · Idle** | **Off · Protection** |
+| <img src="images/climate-idle.svg" alt="Idle in Auto with fan controls disabled" width="280"> | <img src="images/climate-protection.svg" alt="Protection at 18 °C with power off" width="280"> |
+
 The integration automatically registers **Vimar Climate**. Refresh the browser
 after installation and add the card to a dashboard. Select a thermostat in the visual editor
 or use a manual card with your own entity ID.
@@ -374,6 +380,8 @@ When Home Assistant reports Off, a Vimar zone can still be in Protection or
 Absence. The card displays its reported setpoint as read-only, with subdued
 colors. The flame or snowflake reflects the reported output, independently
 of the selected season.
+
+*Climate card contributed by [@Mauxx91](https://github.com/Mauxx91).*
 
 ## Proportional climate fans
 
