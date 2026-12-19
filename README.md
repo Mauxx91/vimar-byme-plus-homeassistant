@@ -1,6 +1,52 @@
 <a id="readme-top"></a>
 <!-- *** Don't forget to give the project a star! -->
 
+## Anteprima delle funzionalità · Mauxx91
+
+Questo fork nasce con l’obiettivo di portare in Home Assistant la maggior parte delle funzionalità di Vimar VIEW e rendere la gestione dell’impianto più semplice e intuitiva, anche da PC.
+
+L’idea è superare alcuni limiti riscontrati nell’uso quotidiano di VIEW, dai tempi di risposta alle opzioni di configurazione incomplete, fino alla difficoltà di modificare un intero programma settimanale dal telefono. La priorità è poter gestire l’impianto in rete locale, senza dipendere dal cloud Vimar per le operazioni quotidiane.
+
+**Lo sviluppo si concentra ora sulla gestione completa del clima.** La configurazione dei termostati e la programmazione settimanale passano da Home Assistant, mentre il gateway continua a eseguire i programmi anche quando Home Assistant è offline. Tra le prossime funzionalità di VIEW da integrare c’è la gestione degli scenari Vimar.
+
+Il ramo `casamm/testing` raccoglie in un’unica versione di anteprima le modifiche sviluppate e collaudate su un impianto Vimar By-me Plus. Ogni modifica viene proposta ad [Andrea Prosseda](https://github.com/andreaprosseda/vimar-byme-plus-homeassistant) tramite [pull request separate](https://github.com/andreaprosseda/vimar-byme-plus-homeassistant/pulls?q=is%3Apr+author%3AMauxx91), così chi segue il progetto può provare insieme le nuove funzionalità mentre sono in fase di revisione.
+
+> [!NOTE]
+> **Nota personale** — A sviluppo concluso, il mio obiettivo è togliere al gateway l’accesso a Internet e gestire l’impianto esclusivamente da Home Assistant, dopo aver verificato che tutte le funzioni che uso siano disponibili in locale.
+
+**Vuoi provare l’anteprima?** [Scarica il ramo di test](https://github.com/Mauxx91/vimar-byme-plus-homeassistant/archive/refs/heads/casamm/testing.zip) oppure [segui la procedura per Marketplace](#anteprima-marketplace). Se preferisci una versione stabile, usa le [release di Andrea](https://github.com/andreaprosseda/vimar-byme-plus-homeassistant/releases).
+
+### Cosa puoi provare
+
+Le funzioni disponibili dipendono da ciò che il gateway espone per ogni dispositivo.
+
+- **[Card clima](#optional-climate-card)** con comandi separati per stagione e accensione, stato dell’uscita anche in Protezione, differenza dal target e accesso allo storico di temperatura, umidità e qualità dell’aria.
+- **[Programmazione settimanale](#update-a-weekly-schedule)** da PC o telefono. Modifica le fasce di riscaldamento e raffrescamento a passi di 20 minuti e imposta T1, T2 e T3. La card si aggiorna quando riceve modifiche da VIEW e blocca il salvataggio se la bozza è superata.
+- **[Manuale temporizzato](#timed-manual-duration)** con durata configurabile e tempo residuo stimato. Le [azioni di Home Assistant](#climate-zone-settings) permettono anche di impostare le temperature di Riduzione, Economy e Protezione e il comportamento dei comandi ON/OFF.
+- **[Ventole delle zone clima](#proportional-climate-fans)** in automatico o manuale con velocità percentuale e **[uscite analogiche](#analog-output-controls)** configurabili come interruttore o ventola, ad esempio per una VMC 0–10 V.
+- **Diagnostica** senza nomi dei dispositivi, credenziali o messaggi grezzi per aiutare a identificare dispositivi e funzioni Vimar ancora da supportare.
+
+<a id="anteprima-marketplace"></a>
+
+### Come provare il fork da Marketplace
+
+> [!WARNING]
+> Questo ramo cambia durante i collaudi. Fai un backup completo di Home Assistant prima di iniziare. Le modifiche salvate ai programmi del termostato vengono scritte sul gateway. Annota anche le impostazioni originali prima delle prove.
+
+**Prima installazione.** In **Impostazioni → Marketplace → Aggiungi da link** inserisci `https://github.com/Mauxx91/vimar-byme-plus-homeassistant`. Installa l’integrazione di **Mauxx91** e prosegui dal [passaggio 2 della guida di configurazione](#step-25-vimar-view-pro---initial-setup). Il pulsante HACS nella guida originale punta al repository di Andrea.
+
+**Hai già installato l’integrazione di Andrea?** I due repository usano lo stesso dominio, `vimar_byme_plus`. Per mantenere la configurazione, aggiungi il fork a Marketplace e annulla l’eventuale richiesta **Delete and uninstall**. La procedura usata per il passaggio a questo fork prevede di aggiornare i metadati di Marketplace a Core fermo. La guida [Marketplace Repository Repair](https://github.com/ibasebcast/marketplace-repository-repair#readme) descrive questa procedura e offre uno strumento sperimentale per eseguirla. Verifica prima la compatibilità con la tua versione di Marketplace.
+
+1. Con entrambi i repository visibili, scegli **Repair another integration** nella procedura guidata. Usa questi riferimenti al posto di quelli dell’esempio.
+   - Origine · `andreaprosseda/vimar-byme-plus-homeassistant`
+   - Destinazione · `Mauxx91/vimar-byme-plus-homeassistant`
+2. Controlla nell’anteprima i due nomi e il dominio. Dopo il cambio, apri il fork in Marketplace e scegli **Installa** o **Aggiorna**.
+3. Riavvia Home Assistant e verifica dispositivi, entità e automazioni. Se qualcosa non funziona, consulta le [istruzioni di ripristino](https://github.com/ibasebcast/marketplace-repository-repair#roll-back).
+
+**Per provare una revisione precisa** dopo il passaggio al fork, copia lo SHA completo dai [commit di testing](https://github.com/Mauxx91/vimar-byme-plus-homeassistant/commits/casamm/testing/). In **Strumenti per sviluppatori → Azioni** esegui `update.install` sull’entità di aggiornamento dell’integrazione con lo SHA nel campo `version`. Riavvia Home Assistant e ricarica la pagina per aggiornare la card.
+
+---
+
 <!-- PROJECT SHIELDS -->
 <div align="center">
 
