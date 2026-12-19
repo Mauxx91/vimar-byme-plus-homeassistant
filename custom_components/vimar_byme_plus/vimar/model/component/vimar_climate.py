@@ -209,6 +209,9 @@ class VimarClimate(VimarComponent):
     target_temperature_step: float | None
     target_temperature_high: float | None
     target_temperature_low: float | None
+    weekly_programs: dict[str, tuple[str, str]] | None = field(
+        default=None, kw_only=True
+    )
     preset_mode: str | None
     preset_modes: list[str] | None
     output_status: OutStatus | None = field(default=None, kw_only=True)
