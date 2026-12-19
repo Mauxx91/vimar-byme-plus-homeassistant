@@ -43,19 +43,19 @@
         "title": "Configure VIMAR By-me Plus HUB",
         "description": "Pick the section to configure.",
         "menu_options": {
-                    "climate_card": "Climate card",
+          "climate_card": "Climate card",
           "counters": "Pulse counter type",
           "realtime": "Real-time auto-refresh interval",
           "output_control_domains": "Analog output controls"
         }
       },
-            "climate_card": {
-                "title": "Climate card",
-                "description": "The dashboard card is always available. This option only changes the default thermostat dialog for this gateway.",
-                "data": {
-                    "enabled": "Open Vimar Climate when selecting a thermostat"
-                }
-            },
+      "climate_card": {
+        "title": "Climate card",
+        "description": "The dashboard card is always available. This option only changes the default thermostat dialog for this gateway.",
+        "data": {
+          "enabled": "Open Vimar Climate when selecting a thermostat"
+        }
+      },
       "counters": {
         "title": "Pulse counter type",
         "description": "For every Vimar pulse counter, pick the meter it is wired to (electricity / water / gas). Detected counters: {count}"
@@ -80,16 +80,16 @@
     }
   },
   "services": {
-        "set_season": {
-            "name": "Set season",
-            "description": "Switch between heating and cooling without changing the preset or turning the zone on.",
-            "fields": {
-                "season": {
-                    "name": "Season",
-                    "description": "Heating or cooling."
-                }
-            }
-        },
+    "set_season": {
+      "name": "Set season",
+      "description": "Switch between heating and cooling without changing the preset or turning the zone on.",
+      "fields": {
+        "season": {
+          "name": "Season",
+          "description": "Heating or cooling."
+        }
+      }
+    },
     "restart": {
       "name": "Restart integration",
       "description": "Reload the VIMAR By-me Plus HUB integration. Useful from automations to recover from a stuck connection.",
@@ -99,10 +99,45 @@
           "description": "Optional config entry to reload. Leave empty to reload every configured Vimar gateway."
         }
       }
+    },
+    "get_weekly_schedule": {
+      "name": "Get weekly schedule",
+      "description": "Return heating and cooling periods in degrees Celsius, from Monday to Sunday."
+    },
+    "set_weekly_schedule": {
+      "name": "Set weekly schedule",
+      "description": "Replace selected days using existing temperature levels.",
+      "fields": {
+        "season": {
+          "name": "Season",
+          "description": "Select the heating or cooling program."
         },
-        "get_weekly_schedule": {
-            "name": "Get weekly schedule",
-            "description": "Return heating and cooling periods in degrees Celsius, from Monday to Sunday."
+        "days": {
+          "name": "Days",
+          "description": "Map mon through sun to periods starting at 00:00, in 20-minute steps. Levels 0, 1 and 2 correspond to T1, T2 and T3."
+        },
+        "expected": {
+          "name": "Original schedule",
+          "description": "Provide the entire original season returned by get_weekly_schedule to reject stale edits."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "schedule_busy": {
+      "message": "A schedule update is in progress."
+    },
+    "schedule_changed": {
+      "message": "The schedule has changed. Reload it before editing."
+    },
+    "schedule_timeout": {
+      "message": "The gateway did not confirm the full schedule. Check it before retrying."
+    },
+    "schedule_unavailable": {
+      "message": "This weekly schedule is unavailable or read-only."
+    },
+    "schedule_invalid": {
+      "message": "Use mon to sun with increasing start times from 00:00 in 20-minute steps and levels 0, 1 or 2."
     }
   }
 }

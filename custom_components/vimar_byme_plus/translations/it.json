@@ -43,19 +43,19 @@
         "title": "Configura VIMAR By-me Plus HUB",
         "description": "Scegli la sezione da configurare.",
         "menu_options": {
-                    "climate_card": "Scheda clima",
+          "climate_card": "Scheda clima",
           "counters": "Tipologia di sensori",
           "realtime": "Intervallo aggiornamenti realtime",
           "output_control_domains": "Controlli uscite analogiche"
         }
       },
-            "climate_card": {
-                "title": "Scheda clima",
-                "description": "La scheda è sempre disponibile nella dashboard. Questa opzione cambia solo la finestra dei termostati di questo gateway.",
-                "data": {
-                    "enabled": "Apri Vimar Climate quando selezioni un termostato"
-                }
-            },
+      "climate_card": {
+        "title": "Scheda clima",
+        "description": "La scheda è sempre disponibile nella dashboard. Questa opzione cambia solo la finestra dei termostati di questo gateway.",
+        "data": {
+          "enabled": "Apri Vimar Climate quando selezioni un termostato"
+        }
+      },
       "counters": {
         "title": "Tipologia di sensori",
         "description": "Per ogni pulse counter Vimar, seleziona il tipo di contatore a cui è cablato (elettricità / acqua / gas). Counter rilevati: {count}"
@@ -80,16 +80,16 @@
     }
   },
   "services": {
-        "set_season": {
-            "name": "Cambia stagione",
-            "description": "Cambia stagione senza modificare il preset o accendere la zona.",
-            "fields": {
-                "season": {
-                    "name": "Stagione",
-                    "description": "Riscaldamento o raffrescamento."
-                }
-            }
-        },
+    "set_season": {
+      "name": "Cambia stagione",
+      "description": "Cambia stagione senza modificare il preset o accendere la zona.",
+      "fields": {
+        "season": {
+          "name": "Stagione",
+          "description": "Riscaldamento o raffrescamento."
+        }
+      }
+    },
     "restart": {
       "name": "Riavvia integrazione",
       "description": "Ricarica l'integrazione VIMAR By-me Plus HUB. Utile da automation per recuperare da una connessione bloccata.",
@@ -99,10 +99,45 @@
           "description": "Config entry da ricaricare (opzionale). Lasciare vuoto per ricaricare tutti i gateway Vimar configurati."
         }
       }
+    },
+    "get_weekly_schedule": {
+      "name": "Leggi programma settimanale",
+      "description": "Restituisce le fasce orarie di riscaldamento e raffrescamento in gradi Celsius, da lunedì a domenica."
+    },
+    "set_weekly_schedule": {
+      "name": "Imposta programma settimanale",
+      "description": "Sostituisce i giorni selezionati usando i livelli di temperatura esistenti.",
+      "fields": {
+        "season": {
+          "name": "Stagione",
+          "description": "Seleziona il programma di riscaldamento o raffrescamento."
         },
-        "get_weekly_schedule": {
-            "name": "Leggi programma settimanale",
-            "description": "Restituisce le fasce orarie di riscaldamento e raffrescamento in gradi Celsius, da lunedì a domenica."
+        "days": {
+          "name": "Giorni",
+          "description": "Associa i giorni da mon a sun alle fasce dalle 00:00 con passi di 20 minuti. I livelli 0, 1 e 2 corrispondono a T1, T2 e T3."
+        },
+        "expected": {
+          "name": "Programma originale",
+          "description": "Specifica la stagione originale completa restituita da get_weekly_schedule per evitare di sovrascrivere modifiche successive."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "schedule_busy": {
+      "message": "Aggiornamento del programma in corso."
+    },
+    "schedule_changed": {
+      "message": "Il programma è cambiato. Ricaricalo prima di modificarlo."
+    },
+    "schedule_timeout": {
+      "message": "Il gateway non ha confermato il programma completo. Controllalo prima di riprovare."
+    },
+    "schedule_unavailable": {
+      "message": "Programma settimanale non disponibile o in sola lettura."
+    },
+    "schedule_invalid": {
+      "message": "Usa i giorni da mon a sun con orari crescenti dalle 00:00 a passi di 20 minuti e livelli 0, 1 o 2."
     }
   }
 }
