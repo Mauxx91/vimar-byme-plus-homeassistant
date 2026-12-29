@@ -82,7 +82,8 @@
       "options": {
         "auto": "Automatico",
         "manual": "Manuale",
-        "reduction": "Riduzione"
+        "reduction": "Riduzione",
+        "timed_manual": "Manuale a tempo"
       }
     },
     "climate_off_behaviour": {

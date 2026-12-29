@@ -37,6 +37,7 @@ def test_enabled_settings():
     for k, v, enabled in [
         ("State_CoolProgramSetpoints", "[23.900000,24.000000,24.100000]", True),
         ("Cmd_CoolProgramSetpoints", "", True),
+        ("State_OnBehaviour", "Timed manual", True),
         ("State_OffBehaviour", "Absence", True),
         ("Cmd_OffBehaviour", "", False),
         ("State_HeatProtectionSetpoint", "18.0", True),
@@ -49,6 +50,7 @@ def test_enabled_settings():
     values, writable = read_settings(component)
     assert values == {
         "cool_setpoints": [23.9, 24, 24.1],
+        "on_behaviour": "timed_manual",
         "off_behaviour": "economy",
         "heat_protection": 18.0,
     }
@@ -64,6 +66,7 @@ def test_enabled_settings():
         {"heat_setpoints": [20, 21, 22, 23]},
         {"on_behaviour": "off"},
         {"off_behaviour": "manual"},
+        {"off_behaviour": "timed_manual"},
         {"heat_reduction": True},
         {"heat_economy": 18.12},
         {"heat_protection": float("inf")},
@@ -117,6 +120,12 @@ async def entity(hass, entry_caricata):
                 "HeatProtectionSetpoint": "18.0",
             },
             [{"heat_reduction": 18}, {"heat_protection": 18}, {"heat_economy": 18}],
+        ),
+        (
+            "set_climate_behaviour",
+            {"on_behaviour": "timed_manual"},
+            {"OnBehaviour": "Timed manual"},
+            [{"on_behaviour": "timed_manual"}],
         ),
         (
             "set_climate_behaviour",

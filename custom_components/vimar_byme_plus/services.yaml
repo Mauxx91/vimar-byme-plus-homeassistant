@@ -166,6 +166,7 @@ set_climate_behaviour:
             - "auto"
             - "manual"
             - "reduction"
+            - "timed_manual"
     off_behaviour:
       required: false
       selector:

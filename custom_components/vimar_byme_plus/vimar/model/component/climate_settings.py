@@ -44,7 +44,7 @@ SETTINGS = {
     "off_behaviour": (SfeType.STATE_OFF_BEHAVIOUR, SfeType.CMD_OFF_BEHAVIOUR),
 }
 BEHAVIOURS = {
-    "on_behaviour": ("auto", "manual", "reduction"),
+    "on_behaviour": ("auto", "manual", "reduction", "timed_manual"),
     "off_behaviour": ("off", "economy", "protection"),
 }
 

@@ -1113,7 +1113,7 @@ class ThermostatSettings {
         }
       }
     }
-    const modes = {on_behaviour:["auto","manual","reduction"], off_behaviour:["off","economy","protection"]};
+    const modes = {on_behaviour:["auto","manual","reduction","timed_manual"], off_behaviour:["off","economy","protection"]};
     if (Object.keys(modes).some(key => values[key] != null)) {
       add(box,"h3",this.t("Power behaviour"));
       const grid = add(box,"section");
@@ -1122,7 +1122,7 @@ class ThermostatSettings {
         if (values[key] == null) continue;
         add(grid,"label",key === "on_behaviour" ? "On" : "Off").htmlFor = "zone_" + key;
         const select = add(grid,"select");
-        for (const mode of choices) add(select,"option",title(mode)).value = mode;
+        for (const mode of choices) add(select,"option",title(mode.replace("_"," "))).value = mode;
         register(select,key);
       }
       add(box,"p",this.t("Applies to future commands in both seasons."));
